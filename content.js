@@ -2,12 +2,28 @@ const bookmarkImg = chrome.runtime.getURL("assets/bookmark.png");
 
 const AZ_PROBLEM_KEY = "AZ_PROBLEM_KEY";
 
-window.addEventListener("load", addBookmarkButton);
+
+const observer = new MutationObserver( () => {
+    addBookmarkButton();
+});
+
+observer.observe(document.body, {childList: true, subtree: true});
+
+
+function onProblemPage(){
+    return window.location.pathname.startsWith("/problems/");
+}
 
 function addBookmarkButton(){
+    console.log("Triggering");
+    if(!onProblemPage() || document.getElementById("bookmark-button-id")){
+        return;
+    }
+
     const bookmarkButton = document.createElement('img');
     bookmarkButton.src = bookmarkImg;
     bookmarkButton.alt = 'Bookmark Problem';
+    bookmarkButton.id = 'bookmark-button-id';
     bookmarkButton.style.cursor = 'pointer';
     bookmarkButton.style.marginLeft = '10px'; // Adjust positioning
     bookmarkButton.style.height = '20px';
